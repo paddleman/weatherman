@@ -1,0 +1,18 @@
+We need an application to download weather data files from the environment canada datamart.
+
+There is a constant list of stations represented by 4-letter codes that is in a module in the application.
+
+The date range should be provided by the user when executing the script in the form of start_date and end_date.
+
+For each day and station, there are numerous xml files that will be downloaded.
+
+The script should cycle thought the day and stations, downloading the files for each station and then placing 
+the files in a directory for the /home/dj/climate/swob_data/{station_code}/{date}/
+at the start, create a directory for each station in the list, then create a new date directory for the dates when downloaded.
+
+The downloads may be interupted prior to completing. I want the date and station of the download to be tracked so 
+the download can be resumed from where it left off.
+
+I also want the downloads to utilize elixir gen_server functionality, and,if possible, put the downloading into 
+chucks of stations and dates to be downloads and download concurrently.  If the downloads are interupted, then the 
+gen_server should recover and restart the downlaod, perhaps after a certain amount of time if necessary.
